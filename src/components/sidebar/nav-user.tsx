@@ -25,18 +25,40 @@ import {
   useSidebar,
 } from "@/components/ui/sidebar";
 import { useRouter } from "@/i18n/navigation";
+import { useEffect, useState } from "react";
+import { supabase } from "@/lib/supabase/client";
 
-export function NavUser({
-  user,
-}: {
-  user: {
+export function NavUser() {
+  const { isMobile } = useSidebar();
+  const router = useRouter();
+  const [user, setUser] = useState<{
     name: string;
     email: string;
     avatar: string;
-  };
-}) {
-  const { isMobile } = useSidebar();
-  const router = useRouter();
+  } | null>(null);
+
+  useEffect(() => {
+    async function loadUser() {
+      const {
+        data: { user },
+      } = await supabase.auth.getUser();
+
+      if (user) {
+        setUser({
+          name: user.user_metadata?.name ?? "Без имени",
+          email: user.email ?? "—",
+          avatar:
+            user.user_metadata?.avatar_url ??
+            `https://ui-avatars.com/api/?name=${encodeURIComponent(
+              user.user_metadata?.name || "User"
+            )}`,
+        });
+      }
+    }
+    loadUser();
+  }, [supabase]);
+
+  if (!user) return null; // или можно поставить skeleton
 
   async function handleLogout() {
     const res = await fetch("/api/auth/signout", { method: "POST" });
