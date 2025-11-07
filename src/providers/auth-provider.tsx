@@ -1,8 +1,8 @@
 "use client";
 
 import { createContext, useContext, useEffect, useState } from "react";
-import { supabase } from "@/lib/supabase";
 import { IUser } from "@/types/user.types";
+import { supabase } from "@/lib/supabase/client";
 
 interface AuthContextType {
   user: IUser | null;
