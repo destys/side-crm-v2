@@ -33,8 +33,9 @@ export const ClientRowActions = ({ client }: Props) => {
       <Button
         variant={"secondary"}
         onClick={() =>
-          openModal("EditClient", {
+          openModal("ClientModal", {
             client,
+            mode: "edit",
           })
         }
       >

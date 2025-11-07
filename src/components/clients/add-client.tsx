@@ -6,7 +6,7 @@ import { PlusCircleIcon } from "lucide-react";
 export const AddClient = () => {
   const { openModal } = useModal();
   return (
-    <Button onClick={() => openModal("CreateClient")}>
+    <Button onClick={() => openModal("ClientModal")}>
       <PlusCircleIcon />
       Добавить клиента
     </Button>

@@ -7,7 +7,8 @@ import { useClients } from "@/hooks/use-clients";
 import { ClientsEmpty } from "./clients-empty";
 
 export const ClientsPageContent = () => {
-  const { data, isLoading, isError } = useClients();
+  const { data, isLoading, isError } = useClients(1, 1);
+  console.log('data: ', data);
 
   if (isLoading)
     return (
@@ -24,7 +25,7 @@ export const ClientsPageContent = () => {
       </div>
     );
 
-  if (!data || data.length === 0)
+  if (!data || data.data.length === 0)
     return (
       <ClientsEmpty
         title="Нет клиентов"
@@ -32,5 +33,5 @@ export const ClientsPageContent = () => {
       />
     );
 
-  return <DataTable columns={columns} data={data} />;
+  return <DataTable columns={columns} data={data.data} />;
 };

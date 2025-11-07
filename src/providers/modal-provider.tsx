@@ -8,8 +8,8 @@ import {
   DialogDescription,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { CreateClientModal } from "@/components/modals/create-client-modal";
-import { EditClientModal } from "@/components/modals/edit-client-modal";
+import { ProjectModal } from "@/components/modals/project-modal";
+import { ClientModal } from "@/components/modals/client-modal";
 
 type ModalComponentProps = Record<string, any>;
 
@@ -28,8 +28,8 @@ export const useModal = () => {
 
 export const ModalProvider = ({ children }: { children: React.ReactNode }) => {
   const [modals] = useState<Record<string, React.ComponentType<any>>>(() => ({
-    CreateClient: CreateClientModal,
-    EditClient: EditClientModal,
+    ClientModal: ClientModal,
+    ProjectModal: ProjectModal,
   }));
 
   const [active, setActive] = useState<{

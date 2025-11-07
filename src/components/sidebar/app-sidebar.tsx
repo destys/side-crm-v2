@@ -27,6 +27,7 @@ import {
   SidebarMenuItem,
 } from "@/components/ui/sidebar";
 import { NavProjects } from "./nav-projects";
+import { Link } from "@/i18n/navigation";
 
 const data = {
   navMain: [
@@ -51,8 +52,8 @@ const data = {
       ],
     },
     {
-      title: "Models",
-      url: "#",
+      title: "Проекты",
+      url: "/projects",
       icon: Bot,
       items: [
         {
@@ -70,8 +71,8 @@ const data = {
       ],
     },
     {
-      title: "Documentation",
-      url: "#",
+      title: "Задачи",
+      url: "/tasks",
       icon: BookOpen,
       items: [
         {
@@ -93,24 +94,35 @@ const data = {
       ],
     },
     {
-      title: "Settings",
-      url: "#",
+      title: "Бухгалтерия",
+      url: "/accounting",
+      icon: BookOpen,
+      items: [
+        {
+          title: "Финансы",
+          url: "/accounting/finances",
+        },
+        {
+          title: "Документооборот",
+          url: "/accounting/docs",
+        },
+      ],
+    },
+    {
+      title: "Настройки",
+      url: "/settings",
       icon: Settings2,
       items: [
         {
-          title: "General",
-          url: "#",
+          title: "Основные",
+          url: "/settings",
         },
         {
-          title: "Team",
-          url: "#",
+          title: "Статусы",
+          url: "/settings/statuses",
         },
         {
           title: "Billing",
-          url: "#",
-        },
-        {
-          title: "Limits",
           url: "#",
         },
       ],
@@ -154,15 +166,15 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton size="lg" asChild>
-              <a href="#">
+              <Link href="/">
                 <div className="bg-sidebar-primary text-sidebar-primary-foreground flex aspect-square size-8 items-center justify-center rounded-lg">
                   <Command className="size-4" />
                 </div>
                 <div className="grid flex-1 text-left text-sm leading-tight">
-                  <span className="truncate font-medium">Acme Inc</span>
+                  <span className="truncate font-medium">Some Dev</span>
                   <span className="truncate text-xs">Enterprise</span>
                 </div>
-              </a>
+              </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>

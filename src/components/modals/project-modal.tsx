@@ -3,20 +3,12 @@
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
-import {
-  Form,
-  FormControl,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage,
-} from "@/components/ui/form";
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
 import { useClients } from "@/hooks/use-clients";
 import { useModal } from "@/providers/modal-provider";
-import { Database } from "@/types/supabase";
 
 /* ---------------- Schema ---------------- */
 const formSchema = z.object({
@@ -27,19 +19,13 @@ const formSchema = z.object({
 });
 type FormValues = z.infer<typeof formSchema>;
 
-export type Client = Database["public"]["Tables"]["clients"]["Row"];
-
-interface Props {
-  client: Client;
-}
-
-export const EditClientModal = ({ client }: Props) => {
+export const ProjectModal = () => {
   const { closeModal } = useModal();
   const { createClient, isCreating } = useClients();
 
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
-    defaultValues: { name: client.name, company: client.name, phone: "", email: "" },
+    defaultValues: { name: "", company: "", phone: "", email: "" },
   });
 
   async function onSubmit(values: FormValues) {
@@ -50,7 +36,7 @@ export const EditClientModal = ({ client }: Props) => {
 
   return (
     <div className="space-y-6">
-      <h2 className="text-xl font-semibold">Редактировать клиента</h2>
+      <h2 className="text-xl font-semibold">Добавить клиента</h2>
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
           <FormField
@@ -102,11 +88,7 @@ export const EditClientModal = ({ client }: Props) => {
               <FormItem>
                 <FormLabel>Телефон</FormLabel>
                 <FormControl>
-                  <Input
-                    type="tel"
-                    placeholder="+7 (999) 999-99-99"
-                    {...field}
-                  />
+                  <Input type="tel" placeholder="+7 (999) 999-99-99" {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>

@@ -10,20 +10,25 @@ type Client = Tables<"clients">;
 // Тип для вставки новых клиентов
 type NewClient = TablesInsert<"clients">;
 
-export function useClients() {
+export function useClients(page: number = 1, limit: number = 20) {
   const queryClient = useQueryClient();
 
   /* ---------------- FETCH ---------------- */
   const clientsQuery = useQuery({
-    queryKey: ["clients"],
-    queryFn: async (): Promise<Client[]> => {
-      const { data, error } = await supabase
+    queryKey: ["clients", page, limit],
+    queryFn: async (): Promise<{ data: Client[]; total: number; pageCount: number }> => {
+      const from = (page - 1) * limit;
+      const to = from + limit - 1;
+      const { data, error, count } = await supabase
         .from("clients")
-        .select("*")
-        .order("created_at", { ascending: false });
+        .select("*", { count: "exact" })
+        .order("created_at", { ascending: false })
+        .range(from, to);
 
       if (error) throw error;
-      return data ?? [];
+      const total = count ?? 0;
+      const pageCount = Math.ceil(total / limit);
+      return { data: data ?? [], total, pageCount };
     },
   });
 
@@ -55,6 +60,36 @@ export function useClients() {
     onError: (error) => {
       console.error(error);
       toast.error("Ошибка при добавлении клиента", {
+        description:
+          error instanceof Error ? error.message : "Попробуйте позже.",
+      });
+    },
+  });
+  /* ---------------- UPDATE ---------------- */
+  const updateClient = useMutation({
+    mutationFn: async (values: {
+      id: string;
+      values: Partial<Pick<Client, "name" | "email" | "phone" | "company" | "notes">>;
+    }) => {
+      const { error } = await supabase
+        .from("clients")
+        .update({
+          ...(values.values.name !== undefined ? { name: values.values.name.trim() } : {}),
+          ...(values.values.email !== undefined ? { email: values.values.email?.trim() || null } : {}),
+          ...(values.values.phone !== undefined ? { phone: values.values.phone?.trim() || null } : {}),
+          ...(values.values.company !== undefined ? { company: values.values.company?.trim() || null } : {}),
+          ...(values.values.notes !== undefined ? { notes: values.values.notes?.trim() || null } : {}),
+        })
+        .eq("id", values.id);
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      toast.success("Клиент обновлён");
+      queryClient.invalidateQueries({ queryKey: ["clients"] });
+    },
+    onError: (error) => {
+      console.error(error);
+      toast.error("Ошибка при обновлении клиента", {
         description:
           error instanceof Error ? error.message : "Попробуйте позже.",
       });
@@ -98,9 +133,11 @@ export function useClients() {
   return {
     ...clientsQuery,
     createClient: createClient.mutateAsync,
+    updateClient: updateClient.mutateAsync,
     deleteClient: deleteClient.mutateAsync,
     deleteClients: deleteClients.mutateAsync,
     isCreating: createClient.isPending,
+    isUpdating: updateClient.isPending,
     isDeleting: deleteClient.isPending,
     isDeletingMany: deleteClients.isPending,
   };

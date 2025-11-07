@@ -60,7 +60,7 @@ export function DataTable<TData, TValue>({
   return (
     <>
       {Object.keys(rowSelection).length > 0 && (
-        <div className="flex justify-end mb-4">
+        <div className="flex mb-4">
           <Button variant="destructive" onClick={handleDeleteSelected}>
             Удалить все ({Object.keys(rowSelection).length})
           </Button>
