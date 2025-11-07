@@ -1,0 +1,10 @@
+{
+  "common": {
+    "welcome": "Welcome",
+    "logout": "Log out"
+  },
+  "auth": {
+    "login": "Sign in",
+    "signup": "Sign up"
+  }
+}
